@@ -9,36 +9,38 @@
     body {
       margin: 0;
       height: 100vh;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
       font-family: 'Segoe UI', sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      color: white;
+      color: #fff;
       text-align: center;
       overflow: hidden;
     }
  
     .box {
       max-width: 90%;
-      animation: fadeIn 1.5s ease;
+      animation: fadeIn 2s ease;
+      z-index: 2;
     }
  
     h1 {
-      font-size: 2.2em;
+      font-size: 2.4em;
       margin-bottom: 20px;
     }
  
     p {
       font-size: 1.2em;
-      margin-bottom: 30px;
+      line-height: 1.7;
+      margin-bottom: 25px;
     }
  
     .buttons {
       display: flex;
       justify-content: center;
       gap: 20px;
-      position: relative;
+      margin-top: 25px;
     }
  
     .btn {
@@ -47,65 +49,149 @@
       border: none;
       border-radius: 30px;
       cursor: pointer;
-      transition: transform 0.2s;
-      white-space: nowrap;
     }
  
     .yes {
-      background: white;
+      background: #fff;
       color: #ff4f7b;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
     }
  
     .no {
       background: #ff4f7b;
       color: white;
-      position: relative; /* aligned initially */
+      position: relative;
+    }
+ 
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+ 
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
     }
  
     @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* Name animation */
+    .name {
+      font-size: 2.2em;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+ 
+    .fade-out {
+      animation: vanish 1.5s forwards;
+    }
+ 
+    .fade-in {
+      animation: appear 1.5s forwards;
+    }
+ 
+    @keyframes vanish {
+      to {
+        opacity: 0;
+        transform: scale(0.8);
+        filter: blur(8px);
+      }
+    }
+ 
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
     }
   </style>
 </head>
  
 <body>
  
-  <div class="box">
+  <div class="box" id="content">
+    <h1>Hey Ankita ❤️</h1>
+    <p>
+      From the moment you came into my life,<br>
+      everything became more beautiful.
+    </p>
+    <p>
+      You are my peace, my strength,<br>
+      and my forever.
+    </p>
+ 
     <h1>💍 Will you marry me? 💍</h1>
-    <p>I want to spend my whole life with you ❤️</p>
  
     <div class="buttons">
       <button class="btn yes" onclick="yes()">YES 💖</button>
-      <button class="btn no" id="noBtn">NO</button>
+      <button class="btn no" id="noBtn">NO 🙈</button>
     </div>
   </div>
  
   <script>
-    const noBtn = document.getElementById("noBtn");
+    // Floating hearts continuously
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 600);
  
+    // NO button escape
+    const noBtn = document.getElementById("noBtn");
     function moveNo() {
       const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
       const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
- 
-      noBtn.style.position = "fixed"; // moves freely after hover
+      noBtn.style.position = "fixed";
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
     }
- 
-    // desktop
     noBtn.addEventListener("mouseenter", moveNo);
- 
-    // mobile (touch)
     noBtn.addEventListener("touchstart", moveNo);
  
+    // YES button magic
     function yes() {
       document.body.innerHTML = `
-        <div style="text-align:center;color:white;">
-          <h1>❤️ She said YES ❤️</h1>
-          <p>You just made me the happiest person alive.</p>
+        <div class="box">
+          <h1>Forever begins now 💍</h1>
+ 
+          <div class="name" id="oldName">Ankita Tiwari</div>
+          <div class="name" id="newName" style="display:none;">Ankita Jagtap</div>
+ 
+          <p style="margin-top:25px;">
+            Welcome to a lifetime of love,<br>
+            laughter, and togetherness ❤️
+          </p>
         </div>
       `;
+ 
+      setTimeout(() => {
+        const oldName = document.getElementById("oldName");
+        oldName.classList.add("fade-out");
+      }, 1000);
+ 
+      setTimeout(() => {
+        document.getElementById("oldName").style.display = "none";
+        const newName = document.getElementById("newName");
+        newName.style.display = "block";
+        newName.classList.add("fade-in");
+      }, 2600);
     }
   </script>
  
